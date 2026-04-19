@@ -1,0 +1,36 @@
+name: reusable-link-check
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        required: false
+        type: string
+        default: "24"
+      install-command:
+        required: false
+        type: string
+        default: "npm ci"
+      link-check-command:
+        required: false
+        type: string
+        default: "npm run lint:links"
+
+jobs:
+  link-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ inputs.node-version }}
+
+      - name: Install dependencies
+        run: ${{ inputs.install-command }}
+
+      - name: Run link checks
+        run: ${{ inputs.link-check-command }}

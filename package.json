@@ -1,0 +1,32 @@
+{
+    "name": "@davidsneighbour/github-config",
+    "type": "module",
+    "private": true,
+    "version": "0.0.0",
+    "cspell": {
+        "version": "0.2",
+        "language": "en-GB",
+        "useGitignore": true,
+        "dictionaries": [
+            "workspace"
+        ],
+        "dictionaryDefinitions": [
+            {
+                "name": "workspace",
+                "path": "./.vscode/custom-dictionary.txt",
+                "addWords": true
+            }
+        ],
+        "ignorePaths": [
+            "node_modules",
+            "dist",
+            "build",
+            "coverage",
+            "*.lock",
+            "*.log"
+        ],
+        "import": [
+            "./.vscode/custom-dictionary.txt"
+        ]
+    }
+}

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  hugo-build:
+    uses: gohugo-ananke/.github/.github/workflows/reusable-hugo-build.yml@main
+    with:
+      hugo-version: "0.160.0"
+      node-version: "24"
+      build-command: "hugo --minify"
+
+  node-checks:
+    uses: gohugo-ananke/.github/.github/workflows/reusable-node-checks.yml@main
+    with:
+      node-version: "24"
+      install-command: "npm ci"
+      check-command: "npm run test"
+
+  link-check:
+    uses: gohugo-ananke/.github/.github/workflows/reusable-link-check.yml@main
+    with:
+      node-version: "24"
+      install-command: "npm ci"
+      link-check-command: "npm run lint:links"
