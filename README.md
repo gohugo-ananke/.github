@@ -10,4 +10,4 @@ The goal is to keep shared policy and contributor experience in one place while 
 
 Community health files are picked up automatically by GitHub when not overridden in a repository.
 
-Reusable workflows must be referenced explicitly from each repository workflow. See `example-ci-workflow.yml` for an example of how to reference a reusable workflow from this repository.
+Reusable workflows must be referenced explicitly from each repository workflow. See `example-ci-workflow.yaml` for an example of how to reference a reusable workflow from this repository.
